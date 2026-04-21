@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load feature_flags %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h1>Products</h1>
+
+{% feature_enabled "dark_mode" as has_dark_mode %}
+{% if has_dark_mode %}
+<p><span class="flag-badge flag-on">🌙 Dark mode available</span> (feature flag: dark_mode)</p>
+{% endif %}
+
+{% feature_enabled "advanced_search" as has_search %}
+{% if has_search %}
+<p><a href="{% url 'products:search' %}" class="btn">Try Advanced Search</a>
+    <span class="flag-badge flag-on">NEW</span></p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>${{ product.price }}</td>
+            <td>{{ product.description }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No products yet. Run <code>python manage.py seed_products</code></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

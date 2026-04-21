@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Advanced Search{% endblock %}
+
+{% block content %}
+<h1>Advanced Product Search <span class="flag-badge flag-on">BETA</span></h1>
+<p>This feature is behind the <code>advanced_search</code> feature flag.</p>
+
+<form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search products..." class="search-box">
+    <button type="submit" class="btn">Search</button>
+</form>
+
+{% if query %}
+<p>Results for "<strong>{{ query }}</strong>":</p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>${{ product.price }}</td>
+            <td>{{ product.description }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No products found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

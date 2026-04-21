@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Versioned Deployments Demo{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        nav { background: #f0f0f0; padding: 1rem; margin-bottom: 2rem; border-radius: 4px; }
+        nav a { margin-right: 1rem; text-decoration: none; color: #0066cc; }
+        .flag-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; }
+        .flag-on { background: #d4edda; color: #155724; }
+        .flag-off { background: #f8d7da; color: #721c24; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.5rem; border: 1px solid #ddd; text-align: left; }
+        th { background: #f5f5f5; }
+        .search-box { padding: 0.5rem; width: 300px; margin-bottom: 1rem; }
+        .btn { padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    {% load feature_flags %}
+    <nav>
+        <a href="{% url 'products:list' %}">Products</a>
+        {% feature_enabled "advanced_search" as has_search %}
+        {% if has_search %}
+            <a href="{% url 'products:search' %}">Advanced Search</a>
+        {% endif %}
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

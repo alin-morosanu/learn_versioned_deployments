@@ -1,0 +1,14 @@
+[project]
+name = "learn-versioned-deployments"
+version = "2.0.0"
+description = "Learn versioned Django deployments with feature flags"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-django",
+]
