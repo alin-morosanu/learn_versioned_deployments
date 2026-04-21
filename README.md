@@ -257,6 +257,58 @@ python -m pytest -v
 - View decorator behavior (404 when off, 200 when on)
 - Template tag conditional rendering
 
+## Public Repo Safety Checklist
+
+Before pushing this repo publicly:
+
+1. Use environment variables for secrets in non-local environments:
+  - `DJANGO_SECRET_KEY`
+  - `DB_PASSWORD`
+2. Do not commit local state files (`.env`, `db.sqlite3`, `.venv`) — these are already ignored.
+3. Secret scanning is enabled in CI via GitHub Actions workflow at `.github/workflows/secret-scan.yml`.
+4. If a real secret was ever committed or used previously, rotate it before publishing.
+
+## First Public Push (Safe Flow)
+
+Use this sequence for your first public GitHub push:
+
+```bash
+# 1) Confirm tests and checks pass
+source .venv/bin/activate
+python manage.py check
+python -m pytest -q
+
+# 2) Review exactly what you are about to publish
+git status
+git diff
+
+# 3) Commit local changes
+git add .
+git commit -m "chore: prepare public release with security hardening"
+
+# 4) Create an empty public repo on GitHub, then add remote
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+
+# 5) Push main branch
+git push -u origin main
+```
+
+After the first push, tag your release version:
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+Recommended GitHub repository settings:
+
+1. Enable branch protection for `main`:
+  - Require pull requests before merge
+  - Require status checks to pass (`Secret Scan`)
+2. Enable GitHub Secret Scanning and Push Protection (Security tab).
+3. Keep Actions enabled for this repository.
+4. Require signed-in reviewers for changes to deployment and settings files.
+
 ## Admin Interface
 
 Create a superuser and manage flags from the Django admin:

@@ -1,9 +1,12 @@
+import os
 import tomllib
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-SECRET_KEY = "django-insecure-change-me-in-production"
+# Use environment-provided secret key when available.
+# Fallback keeps local development simple and must never be used in production.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
